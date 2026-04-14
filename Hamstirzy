@@ -1,0 +1,133 @@
+-- Smaller frame size: 200 wide, 380 tall
+local gui = Instance.new("ScreenGui", CoreGui)
+gui.Name = "LunixBotUI"; gui.ResetOnSpawn = false
+
+-- === OPEN BUTTON (circle) ===
+local openBtn = Instance.new("ImageButton", gui)
+openBtn.Name = "OpenBtn"
+openBtn.Size = UDim2.new(0, 38, 0, 38)
+openBtn.Position = UDim2.new(1, -52, 0.5, -19)
+openBtn.BackgroundColor3 = Color3.fromRGB(100, 0, 200)
+openBtn.BorderSizePixel = 0
+openBtn.Visible = false
+Instance.new("UICorner", openBtn).CornerRadius = UDim.new(1, 0)
+local openStroke = Instance.new("UIStroke", openBtn)
+openStroke.Thickness = 2; openStroke.Color = Color3.fromRGB(200, 80, 255)
+local openLabel = Instance.new("TextLabel", openBtn)
+openLabel.Size = UDim2.new(1,0,1,0); openLabel.BackgroundTransparency = 1
+openLabel.Text = "LX"; openLabel.TextColor3 = Color3.new(1,1,1)
+openLabel.TextSize = 11; openLabel.Font = Enum.Font.GothamBold
+
+-- === MAIN FRAME (smaller: 200 x 380) ===
+local frame = Instance.new("Frame", gui)
+frame.Name = "MainFrame"
+frame.Size = UDim2.new(0, 200, 0, 380)
+frame.Position = UDim2.new(1, 10, 0.5, -190)
+frame.BackgroundColor3 = theme.bg
+frame.BackgroundTransparency = 0.08
+frame.BorderSizePixel = 0; frame.Active = true; frame.ClipsDescendants = true
+Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 10)
+
+local stroke = Instance.new("UIStroke", frame)
+stroke.Thickness = 2; stroke.Color = Color3.fromRGB(255, 255, 255)
+
+local gradient = Instance.new("UIGradient")
+gradient.Color = ColorSequence.new({
+	ColorSequenceKeypoint.new(0,    Color3.fromRGB(180,0,255)),
+	ColorSequenceKeypoint.new(0.15, Color3.new(0,0,0)),
+	ColorSequenceKeypoint.new(0.3,  Color3.fromRGB(255,80,180)),
+	ColorSequenceKeypoint.new(0.45, Color3.new(0,0,0)),
+	ColorSequenceKeypoint.new(0.6,  Color3.fromRGB(180,0,255)),
+	ColorSequenceKeypoint.new(0.75, Color3.new(0,0,0)),
+	ColorSequenceKeypoint.new(1,    Color3.fromRGB(255,80,180)),
+})
+gradient.Parent = stroke
+task.spawn(function()
+	while frame and frame.Parent do
+		gradient.Rotation = (gradient.Rotation + 2) % 360
+		task.wait(0.01)
+	end
+end)
+
+-- === HIDE BUTTON (−) in top-right of frame ===
+local hideBtn = Instance.new("TextButton", frame)
+hideBtn.Size = UDim2.new(0, 20, 0, 16)
+hideBtn.Position = UDim2.new(1, -24, 0, 6)
+hideBtn.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+hideBtn.Text = "−"; hideBtn.TextColor3 = Color3.fromRGB(180, 180, 180)
+hideBtn.TextSize = 14; hideBtn.Font = Enum.Font.GothamBold
+hideBtn.BorderSizePixel = 0; hideBtn.AutoButtonColor = false
+Instance.new("UICorner", hideBtn).CornerRadius = UDim.new(0, 4)
+local hbStroke = Instance.new("UIStroke", hideBtn)
+hbStroke.Thickness = 1; hbStroke.Color = Color3.fromRGB(80,80,80)
+
+-- Hide / Show logic
+hideBtn.MouseButton1Click:Connect(function()
+	frame.Visible = false
+	openBtn.Visible = true
+end)
+openBtn.MouseButton1Click:Connect(function()
+	frame.Visible = true
+	openBtn.Visible = false
+end)
+
+local title = Instance.new("TextLabel", frame)
+title.Size = UDim2.new(1,-28,0,24); title.Position = UDim2.new(0,0,0,5)
+title.BackgroundTransparency = 1; title.Text = "LUNIX DUELS"
+title.TextColor3 = theme.white; title.TextSize = 14; title.Font = Enum.Font.GothamBold
+
+local divider = Instance.new("Frame", frame)
+divider.Size = UDim2.new(0.85,0,0,1); divider.Position = UDim2.new(0.075,0,0,29)
+divider.BackgroundColor3 = theme.white; divider.BorderSizePixel = 0
+
+local subtitle = Instance.new("TextLabel", frame)
+subtitle.Size = UDim2.new(1,0,0,12); subtitle.Position = UDim2.new(0,0,0,32)
+subtitle.BackgroundTransparency = 1; subtitle.Text = "Beta v1.3.0"
+subtitle.TextColor3 = theme.subtext; subtitle.TextSize = 9; subtitle.Font = Enum.Font.GothamMedium
+
+-- Top row buttons
+local topRow = Instance.new("Frame", frame)
+topRow.Size = UDim2.new(1,-16,0,26); topRow.Position = UDim2.new(0,8,0,48)
+topRow.BackgroundTransparency = 1
+
+local leftBtn = Instance.new("TextButton", topRow)
+leftBtn.Size = UDim2.new(0.32,0,1,0); leftBtn.Position = UDim2.new(0,0,0,0)
+leftBtn.BackgroundColor3 = theme.btnIdle; leftBtn.Text = "← LEFT"
+leftBtn.TextColor3 = theme.white; leftBtn.TextSize = 9; leftBtn.Font = Enum.Font.GothamBold
+leftBtn.AutoButtonColor = false; leftBtn.BorderSizePixel = 0
+Instance.new("UICorner", leftBtn).CornerRadius = UDim.new(0,5)
+local s1 = Instance.new("UIStroke", leftBtn); s1.Thickness = 1.2; s1.Color = Color3.fromRGB(80,80,80)
+
+local rightBtn = Instance.new("TextButton", topRow)
+rightBtn.Size = UDim2.new(0.32,0,1,0); rightBtn.Position = UDim2.new(0.34,0,0,0)
+rightBtn.BackgroundColor3 = theme.btnIdle; rightBtn.Text = "RIGHT →"
+rightBtn.TextColor3 = theme.white; rightBtn.TextSize = 9; rightBtn.Font = Enum.Font.GothamBold
+rightBtn.AutoButtonColor = false; rightBtn.BorderSizePixel = 0
+Instance.new("UICorner", rightBtn).CornerRadius = UDim.new(0,5)
+local s2 = Instance.new("UIStroke", rightBtn); s2.Thickness = 1.2; s2.Color = Color3.fromRGB(80,80,80)
+
+local carpetScamBtn = Instance.new("TextButton", topRow)
+carpetScamBtn.Size = UDim2.new(0.32,0,1,0); carpetScamBtn.Position = UDim2.new(0.68,0,0,0)
+carpetScamBtn.BackgroundColor3 = theme.carpetBtn; carpetScamBtn.Text = "CARPET"
+carpetScamBtn.TextColor3 = theme.white; carpetScamBtn.TextSize = 8; carpetScamBtn.Font = Enum.Font.GothamBold
+carpetScamBtn.AutoButtonColor = false; carpetScamBtn.BorderSizePixel = 0
+Instance.new("UICorner", carpetScamBtn).CornerRadius = UDim.new(0,5)
+local sc = Instance.new("UIStroke", carpetScamBtn); sc.Thickness = 1; sc.Color = PINK
+
+-- Content page (toggle rows fit inside smaller frame)
+local page = Instance.new("Frame", frame)
+page.Size = UDim2.new(1,-16,0,320); page.Position = UDim2.new(0,8,0,80)
+page.BackgroundTransparency = 1
+
+local footer = Instance.new("TextLabel", frame)
+footer.Size = UDim2.new(1,0,0,12); footer.Position = UDim2.new(0,0,1,-14)
+footer.BackgroundTransparency = 1; footer.Text = "discord.gg/TSZjbfhZD4"
+footer.TextColor3 = Color3.fromRGB(85,85,85); footer.TextSize = 9; footer.Font = Enum.Font.GothamMedium
+
+-- Slide-in animation
+task.spawn(function()
+	task.wait(0.3)
+	TweenService:Create(frame, TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+		Position = UDim2.new(1, -214, 0.5, -190)
+	}):Play()
+end)
